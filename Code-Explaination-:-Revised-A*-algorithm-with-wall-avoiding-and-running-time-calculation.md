@@ -1,15 +1,39 @@
 # Path planning algorithm(A*) for Indoor autonomous driving
 This path planning code is reconstructed for indoor autonomous driving robot based on original A* algorithm.  
+The algorithm is performed in 100 X 100 grid map with obstacles.  
+
+## Distance cost
 Basically, cost calculation in A* algorithm is composed with summation of heuristic cost(h) and goal cost(g).  
 However, when use this algorithm directly for robot actuation, the path is generated too close to obstacles.  
 Therefore, in this revision, "**Distance Cost**" are added to cost calculation of A* algorithm.  
 
-## Distance cost
 According to the distance of current node and nearing obstacle, the distance cost is given.  
-In this code, if the obstacle is nearing very next to the current node, this node will have high distance cost.  
+In this code, if the obstacle is nearing very next to the current node, this node will have high distance cost.
+A* algorithm select the path with lowest cost, so the generated path with distance cost will be far from the obstacle. 
+ 
+| Without distance cost | With distance cost |
+|---|---|
+|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/without_distance_cost.PNG)|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/with_distance_cost.PNG)|
+
 
 ## Bug fix from original code
-In using
+In original code from https://medium.com/@nicholas.w.swift/easy-a-star-pathfinding-7e6689c7f7b2, there were some bug fixes for the practical use.
 
-### Original python A* algorithm code is retrieved from 
+### First: Infinite loop in particular case
+In particular case, especially in the map with huge size, the path calculating goes to infinite loop. 
+This problem was because the original code was not checking whether the neighbors were already in closed list or not.
+
+            # Avoid infinite loop by checking closed list
+            if Node(current_node, node_position) in closed_list:
+                continue
+
+Therefore, above code was inserted in "Generate children" section.
+
+### Second: Duplicated Calculation
+For this problem, `break` was used in "Loop through children" section, not to make duplicated node which is already in closed list.
+The `break` make the algorithm jump to main `FOR` loop when the child is in the closed list or child has better g cost than open node.
+This revision make the algorithm run much faster than before.
+
+
+#### Original python A* algorithm code is retrieved from 
 https://medium.com/@nicholas.w.swift/easy-a-star-pathfinding-7e6689c7f7b2
