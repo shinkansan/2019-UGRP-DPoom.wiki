@@ -34,8 +34,14 @@ For this problem, `break` was used in "Loop through children" section, not to ma
 The `break` make the algorithm jump to main `FOR` loop when the child is in the closed list or child has better g cost than open node.
 This revision make the algorithm run much faster than before.
 
-In above example map, calculation time of original code was about 6.8 second.
+<img src="https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/calculation_timecheck.PNG" alt="drawing" width="480"/>
+
+In above example map, calculation time of original code was about 6.8 second.  
 But the revised code took about 0.34 second for calculation, which is much less than original code.
+
+| Original Code | Revised Code |
+|---|---|
+|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/original_time.PNG)|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/revised_time.PNG)|
 
 #### Original python A* algorithm code is retrieved from 
 https://medium.com/@nicholas.w.swift/easy-a-star-pathfinding-7e6689c7f7b2
