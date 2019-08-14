@@ -1,6 +1,7 @@
 # Path planning algorithm(A*) for Indoor autonomous driving Robot
 This path planning code is reconstructed for indoor autonomous driving robot based on original A* algorithm.  
 The algorithm is performed in 100 X 100 grid map with obstacles.  
+(In array form, 0 means walkable area and 1 means obstacles.)
 
 ## Distance cost
 Basically, cost calculation in A* algorithm is composed with summation of heuristic cost(h) and goal cost(g).  
