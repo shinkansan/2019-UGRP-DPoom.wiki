@@ -8,8 +8,8 @@ However, when use this algorithm directly for robot actuation, the path is gener
 Therefore, in this revision, "**Distance Cost**" are added to cost calculation of A* algorithm.  
 
 According to the distance of current node and nearing obstacle, the distance cost is given.  
-In this code, if the obstacle is nearing very next to the current node, this node will have high distance cost.
-A* algorithm select the path with lowest cost, so the generated path with distance cost will be far from the obstacle. 
+In this code, if the obstacle is nearing very next to the current node, this node will have high distance cost.  
+A* algorithm select the path with lowest cost, so the generated path with distance cost will be far from the obstacle.   
  
 | Without distance cost | With distance cost |
 |---|---|
@@ -17,23 +17,23 @@ A* algorithm select the path with lowest cost, so the generated path with distan
 
 
 ## Bug fix from original code
-In original code from https://medium.com/@nicholas.w.swift/easy-a-star-pathfinding-7e6689c7f7b2, there were some bug fixes for the practical use.
+In original code from https://medium.com/@nicholas.w.swift/easy-a-star-pathfinding-7e6689c7f7b2, there were some bugs that should be fixed for the practical use.  
 
 ### First: Infinite loop in particular case
-In particular case, especially in the map with huge size, the path calculating goes to infinite loop. 
-This problem was because the original code was not checking whether the neighbors were already in closed list or not.
+In particular case, especially in the map with huge size, the path calculating goes to infinite loop.   
+This problem was because the original code was not checking whether the neighbors were already in closed list or not.  
 
             # Avoid infinite loop by checking closed list
             if Node(current_node, node_position) in closed_list:
                 continue
 
-Therefore, above code was inserted in "Generate children" section.
+Therefore, above code was inserted in "Generate children" section.  
 
 ### Second: Duplicated Calculation
-For this problem, `break` was used in "Loop through children" section, not to make duplicated node which is already in closed list.
-The `break` make the algorithm jump to main `FOR` loop when the child is in the closed list or child has better g cost than open node.
-This revision make the algorithm run much faster than before.
-Also, in calculation of g cost and h cost, the scale of them was matched.
+For this problem, `break` was used in "Loop through children" section, not to make duplicated node which is already in closed list.  
+The `break` make the algorithm jump to main `FOR` loop when the child is in the closed list or child has better g cost than open node.  
+This revision make the algorithm run much faster than before.  
+Also, in calculation of g cost and h cost, the scale of them was matched.  
 
         # Loop through children
         for child in children:
@@ -60,11 +60,13 @@ Also, in calculation of g cost and h cost, the scale of them was matched.
 <img src="https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/calculation_timecheck.PNG" alt="drawing" width="480"/>
 
 In above example map, calculation time of original code was about 6.8 second.  
-But the revised code took about 0.34 second for calculation, which is much less than original code.
+But the revised code took about 0.34 second for calculation, which is much less than original code.  
 
 | Original Code | Revised Code |
 |---|---|
 |![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/original_time.PNG)|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/revised_time.PNG)|
+
+
 
 #### Original python A* algorithm code is retrieved from 
 https://medium.com/@nicholas.w.swift/easy-a-star-pathfinding-7e6689c7f7b2
