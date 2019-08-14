@@ -5,7 +5,7 @@ The algorithm is performed in 100 X 100 grid map with obstacles.
 
 ## Distance cost
 Basically, cost calculation in A* algorithm is composed with summation of heuristic cost(h) and goal cost(g).  
-However, when use this algorithm directly for robot actuation, the path is generated too close to obstacles.  
+However, using this algorithm directly for robot actuation, the path is generated too close to obstacles.  
 Therefore, in this revision, "**Distance Cost**" are added to cost calculation of A* algorithm.  
 
 According to the distance of current node and nearing obstacle, the distance cost is given.  
