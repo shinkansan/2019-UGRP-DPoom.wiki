@@ -10,8 +10,9 @@ Therefore, in this revision, "**Distance Cost**" are added to cost calculation o
 
 According to the distance of current node and nearing obstacle, the distance cost is given.  
 In this code, if the obstacle is nearing very next to the current node, this node will have high distance cost.  
-A* algorithm select the path with lowest cost, so the generated path with distance cost will be far from the obstacle.   
- 
+A* algorithm select the path with lowest cost, so the generated path with distance cost will be far from the obstacle.  
+You can adjust the weight of distance cost manually, because the value in this code is heuristic cost.   
+The weight of the cost in this code regards the area with distance cost calculation as almost banned area for actuation.
 | Without distance cost | With distance cost |
 |---|---|
 |![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/without_distance_cost.PNG)|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/with_distance_cost.PNG)|
