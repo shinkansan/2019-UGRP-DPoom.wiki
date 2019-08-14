@@ -1,4 +1,4 @@
-# Path planning algorithm(A*) for Indoor autonomous driving
+# Path planning algorithm(A*) for Indoor autonomous driving Robot
 This path planning code is reconstructed for indoor autonomous driving robot based on original A* algorithm.  
 The algorithm is performed in 100 X 100 grid map with obstacles.  
 
@@ -33,6 +33,29 @@ Therefore, above code was inserted in "Generate children" section.
 For this problem, `break` was used in "Loop through children" section, not to make duplicated node which is already in closed list.
 The `break` make the algorithm jump to main `FOR` loop when the child is in the closed list or child has better g cost than open node.
 This revision make the algorithm run much faster than before.
+Also, in calculation of g cost and h cost, the scale of them was matched.
+
+        # Loop through children
+        for child in children:
+            # Child is on the closed list
+            for closed_child in closed_list:
+                if child == closed_child:
+                    break
+            else:
+                # Create the f, g, and h values
+                child.g = (current_node.g + ((child.position[0]-current_node.position[0])**2+(child.position[1]-current_node.position[1])**2))
+                child.h = (((child.position[0] - end_node.position[0]) ** 2) + ((child.position[1] - end_node.position[1]) ** 2))
+                # New cost 'distance cost' as dc
+                child.dc = discost(maze, child.position[0], child.position[1])
+                child.f = child.g + child.h + child.dc
+
+            # Child is already in the open list
+            for open_node in open_list:
+                if child == open_node and child.g >= open_node.g:
+                    break
+            else:
+                # Add the child to the open list
+                open_list.append(child)
 
 <img src="https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/calculation_timecheck.PNG" alt="drawing" width="480"/>
 
