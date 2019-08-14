@@ -4,25 +4,39 @@ Download RealSense : https://github.com/IntelRealSense/realsense-ros
   
 How to set environment with catkin : http://wiki.ros.org/ko/catkin/Tutorials/create_a_workspace
 
+point-clustering github repo : https://github.com/mithi/point-cloud-clusters
+
 * To use RealSense with ROS
-  
+  ```
   roscore   #start roscore  
-  source ~/devel/setup.bash  
+  ```
+  ```
+  cd catkin_ws
+  source devel/setup.bash  
   roslaunch realsense2_camera rs_camera.launch   #start realsense  
-  cd catkin_ws/  
-  catkin_make  
-  rostopic type (type name)  
+  ```
+
+* To echo topic to terminal 
+  ```
+  rostopic echo (type name)
+  ```
   
 * To check type of topic  
-  
-  rostopic echo (type name)
-  
+  ```
+  rostopic type (type name)
+  ```
 * To check list of rostopic
-  
+  ```
   rostopic list
-  
-have to launch demo_pointcloud.launch  
+  ```
 
-pointcloud2 type topic : /camera/depth/color/points  
-We changed topic in clustering.py(~/catkin_ws/src/point-cloud-clusters/src/sensor_stick/scripts) at line 107.  
-But error evoked because of 'xrange' in code, it would be version error of python.  
+## Publish pointcloud
+You have to launch demo_pointcloud.launch (in repository of ['point-cloud-clusters'](https://github.com/mithi/point-cloud-clusters))
+```bash
+source devel/setup.bash
+roslaunch sensor_stick clustering.py
+```
+__Then, it will publish the topic of pointcloud, named '/camera/depth/color/points'. Its type is Pointcloud2!!__
+
+We changed topic in 'clustering.py'(~/catkin_ws/src/point-cloud-clusters/src/sensor_stick/scripts) at line 107.  
+But error was evoked because of 'xrange' in code, it may occur because of python version. 
