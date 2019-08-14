@@ -35,8 +35,8 @@ Therefore, above code was inserted in "Generate children" section.
 ### Second: Duplicated Calculation
 For this problem, `break` was used in "Loop through children" section, not to make duplicated node which is already in closed list.  
 The `break` make the algorithm jump to main `FOR` loop when the child is in the closed list or child has better g cost than open node.  
-This revision make the algorithm run much faster than before.  
-Also, in calculation of g cost and h cost, the scale of them was matched.  
+This revision made the algorithm run much faster than before.  
+(Also, in calculation of g cost and h cost, the scale of them was matched for more reasonable result.)  
 
         # Loop through children
         for child in children:
