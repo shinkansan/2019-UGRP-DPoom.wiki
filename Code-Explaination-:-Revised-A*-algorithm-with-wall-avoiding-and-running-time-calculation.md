@@ -34,6 +34,8 @@ For this problem, `break` was used in "Loop through children" section, not to ma
 The `break` make the algorithm jump to main `FOR` loop when the child is in the closed list or child has better g cost than open node.
 This revision make the algorithm run much faster than before.
 
+In above example map, calculation time of original code was about 6.8 second.
+But the revised code took about 0.34 second for calculation, which is much less than original code.
 
 #### Original python A* algorithm code is retrieved from 
 https://medium.com/@nicholas.w.swift/easy-a-star-pathfinding-7e6689c7f7b2
