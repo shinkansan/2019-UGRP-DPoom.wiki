@@ -57,7 +57,7 @@ Also, in calculation of g cost and h cost, the scale of them was matched.
                 # Add the child to the open list
                 open_list.append(child)
 
-<img src="https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/calculation_timecheck.PNG" alt="drawing" width="480"/>
+<center><img src="https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/calculation_timecheck.PNG" alt="drawing" width="480"/></center>
 
 In above example map, calculation time of original code was about 6.8 second.  
 But the revised code took about 0.34 second for calculation, which is much less than original code.  
@@ -66,7 +66,8 @@ But the revised code took about 0.34 second for calculation, which is much less 
 |---|---|
 |![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/original_time.PNG)|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/revised_time.PNG)|
 
-
+## Path Planning Examples with different Start and End point
+<center><img src="https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/pathplanning_example.png" alt="drawing" width="480"/></center>
 
 #### Original python A* algorithm code is retrieved from 
 https://medium.com/@nicholas.w.swift/easy-a-star-pathfinding-7e6689c7f7b2
