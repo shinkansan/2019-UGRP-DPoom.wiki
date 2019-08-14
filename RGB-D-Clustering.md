@@ -24,5 +24,5 @@ How to set environment with catkin : http://wiki.ros.org/ko/catkin/Tutorials/cre
 have to launch demo_pointcloud.launch  
 
 pointcloud2 type topic : /camera/depth/color/points  
-
+We changed topic in clustering.py(~/catkin_ws/src/point-cloud-clusters/src/sensor_stick/scripts) at line 107.  
 But error evoked because of 'xrange' in code, it would be version error of python.  
