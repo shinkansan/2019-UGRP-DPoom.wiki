@@ -39,4 +39,18 @@ roslaunch sensor_stick clustering.py
 __Then, it will publish the topic of pointcloud, named '/camera/depth/color/points'. Its type is Pointcloud2!!__
 
 We changed topic in 'clustering.py'(~/catkin_ws/src/point-cloud-clusters/src/sensor_stick/scripts) at line 107.  
-But error was evoked because of 'xrange' in code, it may occur because of python version. 
+But error was evoked because of 'xrange' in code, it may occur because of python version.
+ => 08.17 fixed error.
+  
+To visualize point cloud, execute rviz.  
+* To check list of rostopic
+```bash
+~/catkin_wsk/scripts& python clustering.py
+```
+```bash
+$ rosrun tf static_tranform_publisher 0 0 0 0 0 0 / world /map 10
+#matching 'world' to 'frame'
+```
+```bash
+rbiz -d perception.rviz
+```
