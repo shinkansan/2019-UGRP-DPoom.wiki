@@ -56,7 +56,7 @@ $ rosrun tf static_tranform_publisher 0 0 0 0 0 0 / world /map 10
 ```
 After executing rviz, add PointCloud2(adding from type menu, '/pcl_table', '/pcl_cluster', 'pcl_objects'). Can compare with camera image(also can be added from type menu)
   
-* clustering parameters (clustering.py)
-  min/max degree : min_axis, max_axis (do_passthrough_filter, line15)
-  resolution : LEAF_SIZE (do_voxel_grid_filter, line11)
-  point range : min)size, max_size (get_clusters, line79)
+* clustering parameters (clustering.py)  
+  min/max degree : min_axis, max_axis (do_passthrough_filter, line15)  
+  resolution : LEAF_SIZE (do_voxel_grid_filter, line11)  
+  point range : min)size, max_size (get_clusters, line79)  
