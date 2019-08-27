@@ -60,3 +60,9 @@ After executing rviz, add PointCloud2(adding from type menu, '/pcl_table', '/pcl
   resolution : LEAF_SIZE (do_voxel_grid_filter, line11)  
   point range : min)size, max_size (get_clusters, line79)  
  Q. what is max_distance? (do_ransac_plane_segmentation, line 22)
+
+##Plan
+1. get box points of human(max/min points of x, y, z from human cluster pints) 
+2. get middle point from box points 
+3. get data of path points of middle point by depth camera 
+  * f.write as txt file. (when human stop for a few seconds, save txt file and record new file. + notice timing by buzz sound or etc.)
