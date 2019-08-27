@@ -47,7 +47,7 @@ To visualize point cloud, execute rviz.
 ~/catkin_ws/src/point-cloud-clusters/src/sensor_stick/scripts$ python clustering.py
 ```
 ```bash
-$ rosrun tf static_tranform_publisher 0 0 0 0 0 0 / world /map 10
+$ rosrun tf static_tranform_publisher 0 0 0 0 0 0 /world /map 10
 #matching 'world' to 'frame'
 ```
 ```bash
