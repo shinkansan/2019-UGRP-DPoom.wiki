@@ -44,14 +44,14 @@ But error was evoked because of 'xrange' in code, it may occur because of python
 To visualize point cloud, execute rviz.  
 * To check list of rostopic
 ```bash
-~/catkin_ws/src/point-cloud-clusters/src/sensor_sti/scripts$ python clustering.py
+~/catkin_ws/src/point-cloud-clusters/src/sensor_stick/scripts$ python clustering.py
 ```
 ```bash
 $ rosrun tf static_tranform_publisher 0 0 0 0 0 0 / world /map 10
 #matching 'world' to 'frame'
 ```
 ```bash
-~/catkin_ws/src/point-cloud-clusters/src/sensor_stick/config$ rbiz -d perception.rviz
+~/catkin_ws/src/point-cloud-clusters/src/sensor_stick/config$ rviz -d perception.rviz
 ```
 After executing rviz, add PointCloud2(adding from type menu, '/pcl_table', '/pcl_cluster', 'pcl_objects'). Can compare with camera image(also can be added from type menu)
   
