@@ -31,10 +31,9 @@ point-clustering github repo : https://github.com/mithi/point-cloud-clusters
   ```
 
 ## Publish pointcloud
-You have to launch demo_pointcloud.launch (in repository of ['point-cloud-clusters'](https://github.com/mithi/point-cloud-clusters))
+You have to launch demo_pointcloud.launch (https://github.com/mithi/point-cloud-clusters))
 ```bash
-source devel/setup.bash
-roslaunch sensor_stick clustering.py
+~/catkin_ws$ roslaunch realsense2_camera demo_pointcloud.launch
 ```
 __Then, it will publish the topic of pointcloud, named '/camera/depth/color/points'. Its type is Pointcloud2!!__
 
@@ -45,7 +44,7 @@ But error was evoked because of 'xrange' in code, it may occur because of python
 To visualize point cloud, execute rviz.  
 * To check list of rostopic
 ```bash
-~/catkin_ws/scripts& python clustering.py
+~/catkin_ws/src/point-cloud-clusters/src/sensor_sti/scripts$ python clustering.py
 ```
 ```bash
 $ rosrun tf static_tranform_publisher 0 0 0 0 0 0 / world /map 10
