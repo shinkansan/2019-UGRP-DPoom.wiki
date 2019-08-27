@@ -59,3 +59,4 @@ After executing rviz, add PointCloud2(adding from type menu, '/pcl_table', '/pcl
   min/max degree : min_axis, max_axis (do_passthrough_filter, line15)  
   resolution : LEAF_SIZE (do_voxel_grid_filter, line11)  
   point range : min)size, max_size (get_clusters, line79)  
+ Q. what is max_distance? (do_ransac_plane_segmentation, line 22)
