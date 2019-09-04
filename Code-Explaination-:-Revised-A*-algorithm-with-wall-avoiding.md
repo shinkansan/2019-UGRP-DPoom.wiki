@@ -10,7 +10,7 @@ Therefore, in this revision, "**Distance Cost**" are added to cost calculation o
 According to the distance of current node and nearing obstacle, the distance cost is given.  
 The __Fast marching method__ was used for this approach; especially _march_ function. (_pyfmm.march_)  
 
-You can check detailed explanation about __Fast marching method__ in http://https://github.com/vegardkv/pyfmm
+You can check detailed explanation about __Fast marching method__ in https://github.com/vegardkv/pyfmm
   
 In this code, if the obstacle is nearing very next to the current node, this node will have high distance cost.  
 A* algorithm select the path with lowest cost, so the generated path with distance cost will be far from the obstacle.  
