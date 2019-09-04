@@ -1,18 +1,20 @@
 # Path planning algorithm(A*) for Indoor autonomous driving Robot
 This path planning code is reconstructed for indoor autonomous driving robot based on original A* algorithm.  
-The algorithm is performed in 100 X 100 grid map with obstacles.  
 (In array form, 0 means walkable area and 1 means obstacles.)
 
 ## Distance cost
-Basically, cost calculation in A* algorithm is composed with summation of heuristic cost(h) and goal cost(g).  
+Basically, cost calculation in A* algorithm is composed with summation of heuristic cost(_h_) and goal cost(_g_).  
 However, using this algorithm directly for robot actuation, the path is generated too close to obstacles.  
 Therefore, in this revision, "**Distance Cost**" are added to cost calculation of A* algorithm.  
 
 According to the distance of current node and nearing obstacle, the distance cost is given.  
+The __Fast marching method__ was used for this approach; especially _march_ function. (_pyfmm.march_)  
+
+You can check detailed explanation about __Fast marching method__ in http://https://github.com/vegardkv/pyfmm
+  
 In this code, if the obstacle is nearing very next to the current node, this node will have high distance cost.  
 A* algorithm select the path with lowest cost, so the generated path with distance cost will be far from the obstacle.  
-You can adjust the weight of distance cost manually, because the value in this code is heuristic cost.   
-(The weight in this code regards the area with distance cost calculation as almost banned area for actuation.)  
+You can adjust the weight of distance cost manually, because the value in this code is heuristic cost.    
 
 | Without distance cost | With distance cost |
 |---|---|
