@@ -66,3 +66,8 @@ After executing rviz, add PointCloud2(adding from type menu, '/pcl_table', '/pcl
 2. get middle point from box points 
 3. get data of path points of middle point by depth camera 
   * f.write as txt file. (when human stop for a few seconds, save txt file and record new file. + notice timing by buzz sound or etc.)
+  
+  
+  
+## 09.19.Thu  
+python-rs400-advanced-mode-example.py can change option of realsense.
