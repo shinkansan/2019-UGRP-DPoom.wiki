@@ -18,7 +18,7 @@ You can adjust the weight of distance cost manually, because the value in this c
 
 | Without distance cost | With distance cost |
 |---|---|
-|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/without_d_cost.PNG)|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/with_d_cost.PNG)|
+|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/docs/img/without_d_cost.PNG)|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/docs/img/with_d_cost.PNG)|
 
 
 ## Bug fix from original code
@@ -62,14 +62,14 @@ This revision made the algorithm run much faster than before.
                 # Add the child to the open list
                 open_list.append(child)
 
-<center><img src="https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/calculation_timecheck.PNG" alt="drawing" width="480"/></center>
+<center><img src="https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/docs/img/calculation_timecheck.PNG" alt="drawing" width="480"/></center>
 
 In above example map, calculation time of original code was about 6.8 second.  
 But the revised code took about 0.34 second for calculation, which is much less than original code.  
 
 | Original Code | Revised Code |
 |---|---|
-|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/original_time.PNG)|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/img/revised_time.PNG)|
+|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/docs/img/original_time.PNG)|![a](https://github.com/shinkansan/2019-UGRP-DPoom/blob/master/docs/img/revised_time.PNG)|
 
 
 #### Original python A* algorithm code is retrieved from 
