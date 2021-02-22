@@ -69,5 +69,5 @@ After executing rviz, add PointCloud2(adding from type menu, '/pcl_table', '/pcl
   
   
   
-## 09.19.Thu  
+## 19/09/19  
 __python-rs400-advanced-mode-example.py__ can change option of realsense.
